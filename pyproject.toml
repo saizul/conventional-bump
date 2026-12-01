@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "conventional-bump"
+version = "0.1.0"
+description = "Work out the next SemVer version from Conventional Commits and draft grouped release notes. Reads git log or stdin, handles breaking changes, 0.x rules and pre-releases. No dependencies."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Saizul Amin" }]
+keywords = ["conventional-commits", "semver", "release", "versioning", "changelog", "git", "ci", "github-actions"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6", "mypy>=1.10", "build>=1.0"]
+
+[project.urls]
+Homepage = "https://github.com/saizul/conventional-bump"
+Issues = "https://github.com/saizul/conventional-bump/issues"
+Changelog = "https://github.com/saizul/conventional-bump/blob/main/CHANGELOG.md"
+
+[project.scripts]
+conventional-bump = "conventional_bump.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+conventional_bump = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF", "S"]
+ignore = ["S101", "S603", "S311"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/conventional_bump"]
