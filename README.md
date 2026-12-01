@@ -23,7 +23,7 @@ Release tooling is often a whole ecosystem when all you need is two answers: the
 ## Features
 
 - Parses `type(scope)!: subject`, bodies and footers, `BREAKING CHANGE` and `BREAKING-CHANGE`
-- Reads `git log` since the latest SemVer tag, or messages on stdin (separate with NUL or `---`)
+- Reads `git log` since the latest SemVer tag (`--tag-prefix api-v` for monorepo-style tags), or messages on stdin (separate with NUL or `---`)
 - Pre-releases: `--pre rc` gives `1.4.0-rc.1`, then `rc.2`
 - Markdown release notes grouped into Breaking changes, Features, Fixes, Performance and Other
 - JSON output for CI
@@ -63,7 +63,6 @@ Python 3.11+, no runtime dependencies. Wheels and an sdist are attached to each 
 
 ## Roadmap and good first issues
 
-- `--tag-prefix` other than `v`
 - Monorepo mode: bump per path
 - Read config from pyproject.toml `[tool.conventional-bump]`
 - Link commit hashes in notes to the repository

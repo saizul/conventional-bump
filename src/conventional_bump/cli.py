@@ -29,14 +29,15 @@ def main(argv: list[str] | None = None) -> int:
         s.add_argument("--major-on-zero", action="store_true")
         s.add_argument("--zero-minor-as-patch", action="store_true")
         s.add_argument("--json", action="store_true")
+        s.add_argument("--tag-prefix", default="v", help="tag prefix, e.g. api-v (default v)")
         if name == "notes":
             s.add_argument("--include-other", action="store_true")
     args = p.parse_args(argv)
     try:
         if args.git:
-            tag = latest_tag()
+            tag = latest_tag(prefix=args.tag_prefix)
             pairs = commits_since(tag)
-            current = args.current or (tag.lstrip("v") if tag else "0.0.0")
+            current = args.current or (tag.removeprefix(args.tag_prefix) if tag else "0.0.0")
             commits = [parse_commit(m, h) for h, m in pairs]
         else:
             current = args.current or "0.0.0"

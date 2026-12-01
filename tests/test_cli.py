@@ -59,15 +59,29 @@ def test_no_tag():
 
 
 def test_next_git(monkeypatch, capsys):
-    monkeypatch.setattr(cli, "latest_tag", lambda: "v2.0.0")
+    monkeypatch.setattr(cli, "latest_tag", lambda prefix="v": "v2.0.0")
     monkeypatch.setattr(cli, "commits_since", lambda tag: [("abc1234567", "fix(db): retry")])
     assert main(["next", "--git", "--pre", "rc"]) == 0
     assert capsys.readouterr().out.strip() == "2.0.1-rc.1"
 
 
 def test_git_error(monkeypatch):
-    def boom():
+    def boom(prefix="v"):
         raise FileNotFoundError("git not found")
 
     monkeypatch.setattr(cli, "latest_tag", boom)
     assert main(["next", "--git"]) == 2
+
+
+def test_tag_prefix():
+    run = fake_git({"tag": "web-v3.0.0\napi-v1.2.0\nv9.0.0\n"})
+    assert gitlog.latest_tag(run, prefix="api-v") == "api-v1.2.0"
+    assert gitlog.latest_tag(run) == "v9.0.0"
+    assert gitlog.latest_tag(fake_git({"tag": "1.4.0\n"})) == "1.4.0"
+
+
+def test_next_git_prefix(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "latest_tag", lambda prefix="v": "api-v1.2.0")
+    monkeypatch.setattr(cli, "commits_since", lambda tag: [("abc", "feat: x")])
+    assert main(["next", "--git", "--tag-prefix", "api-v"]) == 0
+    assert capsys.readouterr().out.strip() == "1.3.0"
