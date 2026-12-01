@@ -32,6 +32,7 @@ def main(argv: list[str] | None = None) -> int:
         s.add_argument("--tag-prefix", default="v", help="tag prefix, e.g. api-v (default v)")
         if name == "notes":
             s.add_argument("--include-other", action="store_true")
+            s.add_argument("--repo-url", help="link commit hashes, e.g. https://github.com/o/r")
     args = p.parse_args(argv)
     try:
         if args.git:
@@ -61,7 +62,12 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print(nxt)
     else:
-        print(release_notes(commits, version=nxt, include_other=args.include_other), end="")
+        print(
+            release_notes(
+                commits, version=nxt, include_other=args.include_other, repo_url=args.repo_url
+            ),
+            end="",
+        )
     return 0 if bump != "none" else 3
 
 

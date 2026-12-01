@@ -114,3 +114,8 @@ def test_split_messages():
     assert split_messages("feat: a\nfix: b\n") == ["feat: a", "fix: b"]
     assert split_messages("feat: a\n\nbody\n---\nfix: b") == ["feat: a\n\nbody", "fix: b"]
     assert split_messages("feat: a\n\nbody\0fix: b\0") == ["feat: a\n\nbody", "fix: b"]
+
+
+def test_notes_repo_links():
+    notes = release_notes([c("fix: a", "abcdef1234567")], repo_url="https://github.com/o/r/")
+    assert "([abcdef1](https://github.com/o/r/commit/abcdef1234567))" in notes
