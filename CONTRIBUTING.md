@@ -22,7 +22,6 @@ All four must pass; CI runs them on Python 3.11, 3.12 and 3.13. Tests never touc
 
 - Monorepo mode: bump per path
 - Read config from pyproject.toml `[tool.conventional-bump]`
-- Link commit hashes in notes to the repository
 - Detect reverts and drop the reverted commit
 - Contributor list in notes
 - `--write` to update a version file

@@ -109,7 +109,11 @@ HIDDEN = {"chore", "ci", "build", "style", "test", "docs", "refactor", "revert",
 
 
 def release_notes(
-    commits: Iterable[Commit], *, version: str | None = None, include_other: bool = False
+    commits: Iterable[Commit],
+    *,
+    version: str | None = None,
+    include_other: bool = False,
+    repo_url: str | None = None,
 ) -> str:
     """Markdown release notes grouped by commit type."""
     items = list(commits)
@@ -126,7 +130,10 @@ def release_notes(
             else:
                 text = c.subject
             scope = f"**{c.scope}:** " if c.scope else ""
-            ref = f" ({c.hash[:7]})" if c.hash else ""
+            if c.hash and repo_url:
+                ref = f" ([{c.hash[:7]}]({repo_url.rstrip('/')}/commit/{c.hash}))"
+            else:
+                ref = f" ({c.hash[:7]})" if c.hash else ""
             lines.append(f"- {scope}{text}{ref}")
         if lines:
             out += [f"### {title}", "", *lines, ""]

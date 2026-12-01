@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- `notes --repo-url` to link commit hashes.
 - `--tag-prefix` to read tags such as `api-v1.2.0`.
 
 ## [0.1.0] - 2026-12-01
