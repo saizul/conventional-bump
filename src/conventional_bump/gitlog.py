@@ -7,19 +7,25 @@ import subprocess
 from collections.abc import Callable
 
 Runner = Callable[[list[str]], str]
-TAG_RE = re.compile(r"^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
+VERSION_PART = r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?"
 
 
 def _run(args: list[str]) -> str:
     return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout  # noqa: S607
 
 
-def latest_tag(run: Runner = _run) -> str | None:
-    """Newest SemVer-looking tag reachable from HEAD, or None."""
+def latest_tag(run: Runner = _run, prefix: str = "v") -> str | None:
+    """Newest SemVer tag with `prefix` reachable from HEAD, or None.
+
+    The default prefix "v" also accepts bare versions (1.2.3).
+    """
+    pattern = re.compile(rf"^{re.escape(prefix)}{VERSION_PART}$")
+    bare = re.compile(rf"^{VERSION_PART}$")
     out = run(["tag", "--merged", "HEAD", "--sort=-v:refname"])
     for line in out.splitlines():
-        if TAG_RE.match(line.strip()):
-            return line.strip()
+        tag = line.strip()
+        if pattern.match(tag) or (prefix == "v" and bare.match(tag)):
+            return tag
     return None
 
 
